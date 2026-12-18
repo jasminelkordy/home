@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jasminelkordy</title>
+<meta name="claude:search" content="jasminelkordy: the front page of a personal portfolio website for a strategic designer. A red 'hi there, i’m jasmin' sits on a plain deep plum background and runs away from the cursor whenever you try to click it, and turns into a <3 when squeezed hard against a side. A photo of her sits below the text and also escapes the cursor. A red three-line menu button opens a side panel with about and contact. Abstract, playful, minimal landing page with an interactive escaping text.">
+<meta name="theme-color" content="#210F1C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23210F1C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lekton:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#210F1C;--red:#841E1E}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{background:#210F1C}
+body{margin:0;background:var(--bg);overflow:hidden;font-family:Lekton,"Courier New",monospace;-webkit-user-select:none;user-select:none;touch-action:pinch-zoom}
+/* custom cursors: a red dot on plum, a plum dot on the red panel; rings over things to click */
+:root{--dot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23B00000'/%3E%3C/svg%3E") 8 8,auto;--ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='10' fill='none' stroke='%23B00000' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23B00000'/%3E%3C/svg%3E") 14 14,pointer;--dot2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23210F1C'/%3E%3C/svg%3E") 8 8,auto;--ring2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='10' fill='none' stroke='%23210F1C' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23210F1C'/%3E%3C/svg%3E") 14 14,pointer;--dia:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 2L16 9L9 16L2 9Z' fill='%23B00000'/%3E%3C/svg%3E") 9 9,pointer;--dia2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 2L16 9L9 16L2 9Z' fill='%23210F1C'/%3E%3C/svg%3E") 9 9,pointer}
+html,body,#hi{cursor:var(--dot)!important}
+#menu{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23D4C6BC'/%3E%3C/svg%3E") 8 8,pointer!important}
+#menu[aria-expanded=true]{cursor:var(--dot2)!important}
+#nav,#nav *{cursor:var(--dot2)!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hi{position:fixed;left:0;top:0;margin:0;color:#B00000;font-weight:400;font-size:clamp(24px,3.4vw,46px);transform-origin:0 0;line-height:1.1;letter-spacing:0;white-space:nowrap;cursor:default;will-change:transform;opacity:0;transition:opacity .6s}
+#hi.on{opacity:1}
+#hi.heart{font-size:clamp(18px,2.5vw,34px)}
+</style>
+<style>
+#photo{position:fixed;left:0;top:0;transform-origin:0 0;will-change:transform;width:min(35vh,52vw,340px);height:auto;aspect-ratio:887/900;display:block;pointer-events:none;-webkit-user-drag:none;opacity:0;transition:opacity .8s}
+#photo.on{opacity:1}
+</style>
+<img id="photo" src="jasmin.jpg" width="887" height="900" alt="Jasmin smiling beside a laptop in a glass-walled meeting booth" draggable="false">
+<h1 id="hi">hi there, i’m jasmin</h1>
+
+<style>
+#menu{position:fixed;top:calc(18px + env(safe-area-inset-top));right:calc(18px + env(safe-area-inset-right));z-index:20;width:48px;height:48px;border:0;border-radius:0;background:transparent;outline:none;-webkit-tap-highlight-color:transparent;cursor:pointer;display:grid;place-content:center;gap:6px;padding:0;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+#menu span{display:block;width:26px;height:2px;background:#B00000}
+#menu:focus{outline:none}
+
+#menu[aria-expanded=true]{transform:rotate(180deg)}
+#menu span{transition:background .4s}
+#menu[aria-expanded=true] span{background:#D4C6BC}
+@media (hover:hover){#menu[aria-expanded=true]:hover span{background:#210F1C}}
+#nav{position:fixed;top:0;right:0;bottom:0;z-index:10;width:min(420px,86vw);background:var(--red);color:#D4C6BC;padding:calc(96px + env(safe-area-inset-top)) calc(clamp(24px,5vw,48px) + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) clamp(24px,5vw,48px);overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s;-webkit-user-select:text;user-select:text;touch-action:auto}
+#nav.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s}
+@media (max-width:600px){#nav{width:100vw}#nav section h2{font-size:26px}#nav section h2 button{min-height:60px}}
+#nav section+section{border-top:1px solid rgba(212,198,188,.35)}
+#nav section:last-child{border-bottom:1px solid rgba(212,198,188,.35)}
+#nav h2{margin:0;font-weight:400;font-size:20px;line-height:1.1}
+#nav h2 button{all:unset;box-sizing:border-box;width:100%;min-height:52px;padding:14px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:#D4C6BC}
+#nav h2 button{transition:color .2s}
+@media (hover:hover){#nav h2 button:hover{color:#210F1C}}
+#nav h2 button:focus-visible{outline:2px solid #D4C6BC;outline-offset:2px}
+#nav .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+#nav .panel.open{grid-template-rows:1fr}
+#nav .panel>div{overflow:hidden}
+#nav .panel>div>:last-child{margin-bottom:18px}
+#nav p{margin:0;font-size:16px;line-height:1.6;color:#D4C6BC;text-wrap:pretty;hyphens:none}
+#nav .ph{opacity:.7}
+#nav p+p{margin-top:1em}
+#nav a{color:inherit;text-decoration:none;font-style:italic;white-space:nowrap;transition:color .2s}
+#nav a::after{content:'\2197';display:inline-block;margin-left:.15em;font-size:.7em;line-height:0;font-style:normal;vertical-align:baseline;position:relative;top:-.3em;transition:transform .25s}
+#nav a[href^=mailto]::after{content:none}
+#nav a:focus-visible{color:#210F1C}
+@media (hover:hover){#nav a:hover{color:#210F1C}#nav a:hover::after{transform:translate(2px,-2px)}}
+#nav a:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+</style>
+<button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Site" inert>
+  <section id="about">
+    <h2><button aria-expanded="false" aria-controls="p-about">about</button></h2>
+    <div class="panel" id="p-about"><div>
+      <p>Hi there, <a href="https://www.linkedin.com/in/jasminelkordy/" target="_blank" rel="noopener">I’m a strategic designer</a> based in Helsinki.</p>
+      <p>My interests lie in human-centric design, creative collaboration with AI, and <a href="https://dl.acm.org/doi/10.1145/3706599.3719277" target="_blank" rel="noopener">research</a>. Currently I work at the design and technology agency <a href="https://www.linkedin.com/company/adventureclub/posts/" target="_blank" rel="noopener">Adventure Club</a>.</p>
+    </div></div>
+  </section>
+  <section id="contact">
+    <h2><button aria-expanded="false" aria-controls="p-contact">contact</button></h2>
+    <div class="panel" id="p-contact"><div>
+      <p><a href="mailto:jasmin.elkordy@gmail.com">jasmin.elkordy@gmail.com</a></p>
+    </div></div>
+  </section>
+</nav>
+
+<script>
+{
+  const el = document.getElementById('hi');
+  const photo = document.getElementById('photo');
+  let px, py, pvx = 0, pvy = 0, pw, ph;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let W, H, w, h, targetW, open = false;
+  const nav = document.getElementById('nav');
+  const menu = document.getElementById('menu');
+  let x, y, vx = 0, vy = 0, rot = 0;
+  let mx = -9999, my = -9999;
+  const WORDS = 'hi there, i’m jasmin', HEART = '<3';
+  let heart = false, swapped = 0, fullW = 0, fullH = 0, squeezeFor = 0, last = 0;
+
+  // change the text in place, keeping its centre where it is
+  const setText = s => {
+    const cx = x + w / 2, cy = y + h / 2;
+    el.textContent = s;
+    el.classList.toggle('heart', s === HEART);
+    w = el.offsetWidth; h = el.offsetHeight;
+    x = cx - w / 2; y = cy - h / 2;
+    swapped = performance.now();
+  };
+
+  const measure = () => {
+    // a panel that covers (nearly) the whole screen, as on phones, doesn't push the text
+    const nw = open ? nav.offsetWidth : 0;
+    targetW = nw > innerWidth * 0.9 ? innerWidth : innerWidth - nw;
+    if (W === undefined) W = targetW;
+    H = innerHeight;
+    w = el.offsetWidth; h = el.offsetHeight;
+    if (!heart) { fullW = w; fullH = h; }
+    pw = photo.offsetWidth; ph = photo.offsetHeight;
+  };
+
+  // the photo rests a little below the middle; the text rests just above it
+  const pHome = () => ({ x: (W - pw) / 2, y: H / 2 - ph * 0.35 });
+  const home = () => ({ x: (W - w) / 2, y: Math.max(12, pHome().y - h - 18) });
+
+  // draw the photo; where it overlaps an edge it is squeezed against it, like the text
+  const placePhoto = () => {
+    const l = Math.max(0, px), r = Math.min(W, px + pw);
+    const t = Math.max(0, py), b = Math.min(H, py + ph);
+    const sx = Math.max(0.05, (r - l) / pw), sy = Math.max(0.05, (b - t) / ph);
+    const fx = sx / Math.sqrt(sy), fy = sy / Math.sqrt(sx);
+    photo.style.transform = `translate(${(l + r) / 2}px,${(t + b) / 2}px) scale(${fx},${fy}) translate(${-pw / 2}px,${-ph / 2}px)`;
+  };
+
+  // Draw the text; where it overlaps an edge it is squeezed flat against it
+  const place = () => {
+    const l = Math.max(0, x), r = Math.min(W, x + w);
+    const t = Math.max(0, y), b = Math.min(H, y + h);
+    const sx = Math.max(0.05, (r - l) / w);
+    const sy = Math.max(0.05, (b - t) / h);
+    // keep its volume: squashed one way, it bulges the other
+    const fx = sx / Math.sqrt(sy);
+    const fy = sy / Math.sqrt(sx);
+    const squeezed = sx < 1 || sy < 1;
+    const cx = (l + r) / 2, cy = (t + b) / 2;
+    const a = squeezed ? 0 : rot;
+    el.style.transform = `translate(${cx}px,${cy}px) rotate(${a}deg) scale(${fx},${fy}) translate(${-w / 2}px,${-h / 2}px)`;
+  };
+
+  // Jump to a random spot far from the pointer
+  const leap = () => {
+    let best = null, bestD = -1;
+    for (let i = 0; i < 12; i++) {
+      const tx = Math.random() * Math.max(0, W - w);
+      const ty = Math.random() * Math.max(0, H - h);
+      const d = Math.hypot(tx + w / 2 - mx, ty + h / 2 - my);
+      if (d > bestD) { bestD = d; best = { tx, ty }; }
+    }
+    x = best.tx; y = best.ty; vx = vy = 0;
+  };
+
+  const tick = () => {
+    // the open panel acts as a wall that pushes the text aside
+    W += (targetW - W) * 0.12;
+    const cx = x + w / 2, cy = y + h / 2;
+
+    // distance from pointer to the text's box (0 when inside it)
+    const dx = Math.max(x - mx, 0, mx - (x + w));
+    const dy = Math.max(y - my, 0, my - (y + h));
+    const gap = Math.hypot(dx, dy);
+    const reach = Math.min(160, Math.max(90, h * 1.1));
+
+    if (gap < reach) {
+      let ax = cx - mx, ay = cy - my;
+      const len = Math.hypot(ax, ay) || 1;
+      const push = (1 - gap / reach) ** 2 * 2.4;
+      vx += (ax / len) * push;
+      vy += (ay / len) * push;
+    } else {
+      // drift gently back towards the centre when left alone
+      const p = home();
+      vx += (p.x - x) * 0.0025;
+      vy += (p.y - y) * 0.0025;
+    }
+
+    vx *= 0.8; vy *= 0.8;
+    // speed limit, so it glides rather than darts
+    const sp = Math.hypot(vx, vy), cap = 7.5;
+    if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+    x += vx; y += vy;
+
+    // walls are soft: the text presses into them and springs back out
+    const maxX = W - w, maxY = H - h;
+    const LX = w * 0.75, LY = h * 0.6;
+    let over = 0;
+    if (x < 0) { vx += -x * 0.02; over = Math.max(over, -x / LX); }
+    if (x > maxX) { vx -= (x - maxX) * 0.02; over = Math.max(over, (x - maxX) / LX); }
+    if (y < 0) { vy += -y * 0.02; over = Math.max(over, -y / LY); }
+    if (y > maxY) { vy -= (y - maxY) * 0.02; over = Math.max(over, (y - maxY) / LY); }
+    x = Math.min(Math.max(x, -LX), maxX + LX);
+    y = Math.min(Math.max(y, -LY), maxY + LY);
+    // squeezed deep enough, or for long enough, against any side: it becomes a heart
+    const now = performance.now();
+    const dt = Math.min(50, now - (last || now)); last = now;
+    squeezeFor = over > 0.12 ? squeezeFor + dt : 0;
+    if (!heart && (over > 0.5 || squeezeFor > 700)) { heart = true; squeezeFor = 0; setText(HEART); }
+    else if (heart && now - swapped > 900) {
+      // turn back once the full line would fit on screen again
+      const cx3 = x + w / 2, cy3 = y + h / 2;
+      const fx0 = cx3 - fullW / 2, fy0 = cy3 - fullH / 2;
+      const fits = fx0 >= 0 && fx0 <= W - fullW && fy0 >= 0 && fy0 <= H - fullH;
+      if (fits && gap > reach * 0.5) { heart = false; setText(WORDS); }
+    }
+
+    // pinned against an edge: slide along it, away from the pointer
+    if (over > 0.3 && gap < reach) {
+      const onSide = x < 0 || x > maxX, onTop = y < 0 || y > maxY;
+      const cx2 = x + w / 2, cy2 = y + h / 2;
+      if (onSide) vy += (cy2 >= my ? 1 : -1) * 1.2;
+      if (onTop) vx += (cx2 >= mx ? 1 : -1) * 1.2;
+    }
+
+    place();
+
+    // the photo escapes the pointer too, with the same soft edges
+    {
+      const pdx = Math.max(px - mx, 0, mx - (px + pw));
+      const pdy = Math.max(py - my, 0, my - (py + ph));
+      const pg = Math.hypot(pdx, pdy), pr = 120;
+      if (pg < pr) {
+        const ax = px + pw / 2 - mx, ay = py + ph / 2 - my, l = Math.hypot(ax, ay) || 1;
+        const f = (1 - pg / pr) ** 2 * 1.8;
+        pvx += (ax / l) * f; pvy += (ay / l) * f;
+      } else {
+        const p = pHome();
+        pvx += (p.x - px) * 0.0025; pvy += (p.y - py) * 0.0025;
+      }
+      pvx *= 0.8; pvy *= 0.8;
+      const s = Math.hypot(pvx, pvy);
+      if (s > 6) { pvx *= 6 / s; pvy *= 6 / s; }
+      px += pvx; py += pvy;
+      const mX = W - pw, mY = H - ph, lx = pw * 0.5, ly = ph * 0.5;
+      if (px < 0) pvx += -px * 0.02;
+      if (px > mX) pvx -= (px - mX) * 0.02;
+      if (py < 0) pvy += -py * 0.02;
+      if (py > mY) pvy -= (py - mY) * 0.02;
+      px = Math.min(Math.max(px, -lx), mX + lx);
+      py = Math.min(Math.max(py, -ly), mY + ly);
+      // pinned against an edge: slide along it, away from the pointer
+      if (pg < pr && (px < -lx * 0.3 || px > mX + lx * 0.3)) pvy += (py + ph / 2 >= my ? 1 : -1) * 1.2;
+      if (pg < pr && (py < -ly * 0.3 || py > mY + ly * 0.3)) pvx += (px + pw / 2 >= mx ? 1 : -1) * 1.2;
+      placePhoto();
+    }
+
+    requestAnimationFrame(tick);
+  };
+
+  // the pointer only chases the text outside the open menu panel
+  const pointer = e => {
+    if (open && nav.contains(e.target)) { mx = my = -9999; return; }
+    mx = e.clientX; my = e.clientY;
+  };
+  // a lifted finger stops chasing
+  const lift = e => { if (e.pointerType !== 'mouse') mx = my = -9999; };
+  addEventListener('pointerup', lift);
+  addEventListener('pointercancel', lift);
+  addEventListener('pointermove', pointer);
+  addEventListener('pointerleave', () => { mx = my = -9999; });
+  document.addEventListener('mouseleave', () => { mx = my = -9999; });
+
+  // If someone does manage to press it (or taps on a phone), it leaps away
+  addEventListener('pointerdown', e => {
+    pointer(e);
+    if (mx === -9999 || e.target.closest('#menu')) return;
+    // a press on the photo shoves it away; on touch screens a tap anywhere nudges it
+    {
+      const pnear = mx > px - 30 && mx < px + pw + 30 && my > py - 30 && my < py + ph + 30;
+      const ax = px + pw / 2 - mx, ay = py + ph / 2 - my, l = Math.hypot(ax, ay) || 1;
+      const f = pnear ? 5 : (e.pointerType !== 'mouse' ? 3.5 * Math.max(0.35, 1 - l / (Math.hypot(W, H) * 0.7)) : 0);
+      pvx += (ax / l) * f; pvy += (ay / l) * f;
+    }
+    const near = mx > x - 40 && mx < x + w + 40 && my > y - 40 && my < y + h + 40;
+    if (!near && e.pointerType !== 'mouse') {
+      // on touch screens, a tap anywhere nudges the text away from that spot
+      const ax = x + w / 2 - mx, ay = y + h / 2 - my;
+      const len = Math.hypot(ax, ay) || 1;
+      const f = 4.5 * Math.max(0.35, 1 - len / (Math.hypot(W, H) * 0.7));
+      vx += (ax / len) * f; vy += (ay / len) * f;
+    }
+    if (near) {
+      // a press gives it a firm shove away, never a jump
+      let ax = x + w / 2 - mx, ay = y + h / 2 - my;
+      const len = Math.hypot(ax, ay) || 1;
+      vx += (ax / len) * 6; vy += (ay / len) * 6;
+    }
+  });
+
+  addEventListener('resize', () => {
+    measure();
+    x = Math.min(Math.max(0, x), Math.max(0, W - w));
+    y = Math.min(Math.max(0, y), Math.max(0, H - h));
+    px = Math.min(Math.max(0, px), Math.max(0, W - pw));
+    py = Math.min(Math.max(0, py), Math.max(0, H - ph));
+    if (reduce) { place(); ({ x: px, y: py } = pHome()); placePhoto(); }
+  });
+
+  // navigation panel
+  const setOpen = v => {
+    open = v;
+    nav.classList.toggle('open', v);
+    nav.inert = !v;
+    menu.setAttribute('aria-expanded', v);
+    menu.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
+    measure();
+    if (reduce) { W = targetW; place(); }
+    // closing the menu folds every item back up
+    if (!v) heads.forEach(o => {
+      o.setAttribute('aria-expanded', false);
+      document.getElementById(o.getAttribute('aria-controls')).classList.remove('open');
+    });
+  };
+  // accordion: one item open at a time; clicking an open item closes it
+  const heads = [...nav.querySelectorAll('h2 button')];
+  heads.forEach(b => b.addEventListener('click', () => {
+    const willOpen = b.getAttribute('aria-expanded') !== 'true';
+    heads.forEach(o => {
+      const on = o === b && willOpen;
+      o.setAttribute('aria-expanded', on);
+      document.getElementById(o.getAttribute('aria-controls')).classList.toggle('open', on);
+    });
+  }));
+
+  menu.addEventListener('click', e => { e.stopPropagation(); setOpen(!open); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && open) { setOpen(false); menu.focus(); } });
+  addEventListener('click', e => { if (open && !nav.contains(e.target) && e.target !== menu) setOpen(false); });
+
+  const start = () => {
+    measure();
+    ({ x, y } = home());
+    place();
+    ({ x: px, y: py } = pHome());
+    placePhoto();
+    el.classList.add('on');
+    photo.classList.add('on');
+    if (!reduce) requestAnimationFrame(tick);
+  };
+
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+}
+</script>
+</body>
+</html>
