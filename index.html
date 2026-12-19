@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>jasminelkordy</title>
-<meta name="claude:search" content="jasminelkordy: the front page of a personal portfolio website for a strategic designer. A red 'hi there, i’m jasmin' sits on a plain deep plum background and runs away from the cursor whenever you try to click it, and turns into a heart when squeezed hard against a side. A line drawing of a white jasmine flower sits below the text and also escapes the cursor. A red three-line menu button opens a side panel with about and contact. Abstract, playful, minimal landing page with an interactive escaping text.">
+<meta name="claude:search" content="jasminelkordy: the front page of a personal portfolio website for a strategic designer. A red 'hi there, i’m jasmin' sits on a plain deep plum background and runs away from the cursor whenever you try to click it, and turns into a heart when squeezed hard against a side. A line drawing of a white jasmine flower sits below the text, surrounded by a field of smaller jasmine flowers, and they all escape the cursor. A red three-line menu button opens a side panel with about and contact. Abstract, playful, minimal landing page with an interactive escaping text.">
 <meta name="theme-color" content="#210F1C" id="tc">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -34,10 +34,12 @@ html,body,#hi{cursor:var(--dot)!important}
 #hi.on{opacity:1}
 </style>
 <style>
-#photo{position:fixed;left:0;top:0;transform-origin:0 0;will-change:transform;width:min(35vh,52vw,340px);height:auto;aspect-ratio:706/717;display:block;pointer-events:none;-webkit-user-drag:none;opacity:0;transition:opacity .8s}
+#photo{position:fixed;left:0;top:0;transform-origin:0 0;will-change:transform;width:min(35vh,52vw,340px);height:auto;aspect-ratio:708/719;display:block;pointer-events:none;-webkit-user-drag:none;opacity:0;transition:opacity .8s}
 #photo.on{opacity:1}
+.fl{position:fixed;left:0;top:0;height:auto;pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform;opacity:0;transition:opacity 1.2s}
+.fl.on{opacity:1}
 </style>
-<img id="photo" src="flower.png?v=2" width="706" height="717" alt="image of a flower" draggable="false">
+<img id="photo" src="flower.png?v=3" width="708" height="719" alt="image of a flower" draggable="false">
 <h1 id="hi" aria-label="hi there, i’m jasmin">hi there, i’m jasmin</h1>
 
 <style>
@@ -143,6 +145,62 @@ html,body,#hi{cursor:var(--dot)!important}
     const sx = Math.max(0.05, (r - l) / pw), sy = Math.max(0.05, (b - t) / ph);
     const fx = sx / Math.sqrt(sy), fy = sy / Math.sqrt(sx);
     photo.style.transform = `translate(${(l + r) / 2}px,${(t + b) / 2}px) scale(${fx},${fy}) translate(${-pw / 2}px,${-ph / 2}px)`;
+  };
+
+  // a field of smaller jasmine flowers around the main one, each shy of the pointer too
+  const field = [];
+  // a new arrangement on every page load (kept the same while the page stays open)
+  const fieldSeed = 1 + Math.floor(Math.random() * 2147483645);
+  const drawFl = f => { f.el.style.transform = `translate(${f.x - f.s / 2}px,${f.y - f.s / 2}px) rotate(${f.r}deg)`; };
+  const makeField = () => {
+    field.forEach(f => f.el.remove());
+    field.length = 0;
+    const vw = innerWidth, vh = innerHeight, phone = vw < 600;
+    // scattered freely (no grid): random spots that keep a little room between flowers
+    const target = Math.round(vw * vh / (phone ? 30000 : 52000));
+    const smin = phone ? 34 : 44, smax = phone ? 78 : 112;
+    const c = pHome(), ccx = c.x + pw / 2, ccy = c.y + ph / 2;
+    const tb = home(), tpad = 10;
+    let seed = fieldSeed;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const spots = [];
+    for (let tries = 0; tries < 2000 && spots.length < target; tries++) {
+      const s = smin + rnd() * (smax - smin);
+      const hx = s * 0.3 + rnd() * (vw - s * 0.6), hy = s * 0.3 + rnd() * (vh - s * 0.6);
+      // flowers may come close to the main one, just not onto it or onto the text
+      if (Math.hypot(hx - ccx, (hy - ccy) * 1.05) < pw * 0.44 + s * 0.32) continue;
+      if (hx > tb.x - tpad - s * 0.35 && hx < tb.x + w + tpad + s * 0.35 && hy > tb.y - tpad - s * 0.35 && hy < tb.y + h + tpad + s * 0.35) continue;
+      if (spots.some(q => Math.hypot(q.hx - hx, q.hy - hy) < (q.s + s) * 0.62)) continue;
+      spots.push({ s, hx, hy });
+    }
+    for (const { s, hx, hy } of spots) {
+      const r = rnd() * 360;
+      const el = document.createElement('img');
+      el.src = 'flower.png?v=3'; el.alt = ''; el.className = 'fl'; el.draggable = false;
+      el.style.width = s + 'px';
+      document.body.insertBefore(el, photo);
+      const f = { el, s, hx, hy, x: hx, y: hy, vx: 0, vy: 0, r };
+      field.push(f);
+      drawFl(f);
+      requestAnimationFrame(() => el.classList.add('on'));
+    }
+  };
+  const stepField = () => {
+    for (const f of field) {
+      const d = Math.hypot(f.x - mx, f.y - my), R = 90 + f.s * 0.6;
+      if (d < R) {
+        const k = (1 - d / R) ** 2 * 1.6 / (d || 1);
+        f.vx += (f.x - mx) * k; f.vy += (f.y - my) * k;
+      } else {
+        f.vx += (f.hx - f.x) * 0.003; f.vy += (f.hy - f.y) * 0.003;
+      }
+      f.vx *= 0.82; f.vy *= 0.82;
+      const sp = Math.hypot(f.vx, f.vy);
+      if (sp > 6) { f.vx *= 6 / sp; f.vy *= 6 / sp; }
+      f.x = Math.min(Math.max(f.x + f.vx, 0), innerWidth);
+      f.y = Math.min(Math.max(f.y + f.vy, 0), innerHeight);
+      drawFl(f);
+    }
   };
 
   // Draw the text; where it overlaps an edge it is squeezed flat against it
@@ -265,6 +323,7 @@ html,body,#hi{cursor:var(--dot)!important}
       placePhoto();
     }
 
+    stepField();
     requestAnimationFrame(tick);
   };
 
@@ -295,6 +354,12 @@ html,body,#hi{cursor:var(--dot)!important}
       const f = pnear ? 5 : (e.pointerType !== 'mouse' ? 3.5 * Math.max(0.35, 1 - l / (Math.hypot(W, H) * 0.7)) : 0);
       pvx += (ax / l) * f; pvy += (ay / l) * f;
     }
+    // on touch screens a tap scatters the small flowers around it too
+    if (e.pointerType !== 'mouse') for (const f of field) {
+      const ax = f.x - mx, ay = f.y - my, l = Math.hypot(ax, ay) || 1;
+      const k = 4 * Math.max(0.2, 1 - l / 300);
+      f.vx += (ax / l) * k; f.vy += (ay / l) * k;
+    }
     const near = mx > x - 40 && mx < x + w + 40 && my > y - 40 && my < y + h + 40;
     if (!near && e.pointerType !== 'mouse') {
       // on touch screens, a tap anywhere nudges the text away from that spot
@@ -318,6 +383,8 @@ html,body,#hi{cursor:var(--dot)!important}
     px = Math.min(Math.max(0, px), Math.max(0, W - pw));
     py = Math.min(Math.max(0, py), Math.max(0, H - ph));
     if (reduce) { place(); ({ x: px, y: py } = pHome()); placePhoto(); }
+    clearTimeout(makeField.t);
+    makeField.t = setTimeout(makeField, 200);
   });
 
   // navigation panel
@@ -356,6 +423,7 @@ html,body,#hi{cursor:var(--dot)!important}
     place();
     ({ x: px, y: py } = pHome());
     placePhoto();
+    makeField();
     el.classList.add('on');
     photo.classList.add('on');
     if (!reduce) requestAnimationFrame(tick);
