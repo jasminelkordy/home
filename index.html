@@ -30,13 +30,13 @@ html,body,#hi{cursor:var(--dot)!important}
 </head>
 <body>
 <style>
-#hi{position:fixed;left:0;top:0;margin:0;color:var(--red);font-weight:400;-webkit-text-stroke:.4px currentColor;font-size:clamp(24px,2.2vw,32px);transform-origin:0 0;line-height:1.1;letter-spacing:0;white-space:nowrap;cursor:default;will-change:transform;opacity:0;transition:opacity .6s}
+#hi{position:fixed;left:0;top:0;margin:0;color:var(--red);font-weight:400;font-size:clamp(26px,2.4vw,35px);transform-origin:0 0;line-height:1.1;letter-spacing:0;white-space:nowrap;cursor:default;will-change:transform;opacity:0;transition:opacity .6s}
 #hi.on{opacity:1}
 </style>
 <style>
-#photo{position:fixed;left:0;top:0;transform-origin:0 0;will-change:transform;width:min(35vh,52vw,340px);height:auto;aspect-ratio:708/719;display:block;pointer-events:none;-webkit-user-drag:none;opacity:0;transition:opacity .8s}
+#photo{position:fixed;left:0;top:0;transform-origin:0 0;will-change:transform;width:min(31vh,46vw,300px);height:auto;aspect-ratio:708/719;display:block;pointer-events:none;-webkit-user-drag:none;opacity:0;transition:opacity .8s}
 #photo.on{opacity:1}
-.fl{position:fixed;left:0;top:0;height:auto;pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform;opacity:0;transition:opacity 1.2s}
+.fl{position:fixed;left:0;top:0;height:auto;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform;opacity:0;transition:opacity 1.2s}
 .fl.on{opacity:1}
 </style>
 <img id="photo" src="flower.png?v=3" width="708" height="719" alt="image of a flower" draggable="false">
@@ -120,9 +120,8 @@ html,body,#hi{cursor:var(--dot)!important}
   };
 
   const measure = () => {
-    // a panel that covers (nearly) the whole screen, as on phones, doesn't push the text
-    const nw = open ? nav.offsetWidth : 0;
-    targetW = nw > innerWidth * 0.9 ? innerWidth : innerWidth - nw;
+    // the menu opens over everything; nothing on the page gets pushed aside
+    targetW = innerWidth;
     if (W === undefined) W = targetW;
     H = innerHeight;
     w = el.offsetWidth; h = el.offsetHeight;
@@ -131,7 +130,8 @@ html,body,#hi{cursor:var(--dot)!important}
   };
 
   // the photo rests a little below the middle; the text rests just above it
-  const pHome = () => ({ x: (W - pw) / 2, y: H / 2 - ph * 0.35 });
+  // the flowers use the full screen width: the menu opens over them, it doesn't push them
+  const pHome = () => ({ x: (innerWidth - pw) / 2, y: H / 2 - ph * 0.35 });
   // the text sits centred on the flower's top petal, overlapping its tip
   const home = () => {
     const p = pHome();
@@ -140,7 +140,7 @@ html,body,#hi{cursor:var(--dot)!important}
 
   // draw the photo; where it overlaps an edge it is squeezed against it, like the text
   const placePhoto = () => {
-    const l = Math.max(0, px), r = Math.min(W, px + pw);
+    const l = Math.max(0, px), r = Math.min(innerWidth, px + pw);
     const t = Math.max(0, py), b = Math.min(H, py + ph);
     const sx = Math.max(0.05, (r - l) / pw), sy = Math.max(0.05, (b - t) / ph);
     const fx = sx / Math.sqrt(sy), fy = sy / Math.sqrt(sx);
@@ -151,7 +151,15 @@ html,body,#hi{cursor:var(--dot)!important}
   const field = [];
   // a new arrangement on every page load (kept the same while the page stays open)
   const fieldSeed = 1 + Math.floor(Math.random() * 2147483645);
-  const drawFl = f => { f.el.style.transform = `translate(${f.x - f.s / 2}px,${f.y - f.s / 2}px) rotate(${f.r}deg)`; };
+  // draw a small flower; where it overlaps an edge it is squeezed against it, like the big one
+  const drawFl = f => {
+    const hs = f.s / 2;
+    const l = Math.max(0, f.x - hs), r = Math.min(innerWidth, f.x + hs);
+    const t = Math.max(0, f.y - hs), b = Math.min(H, f.y + hs);
+    const sx = Math.max(0.05, (r - l) / f.s), sy = Math.max(0.05, (b - t) / f.s);
+    const fx = sx / Math.sqrt(sy), fy = sy / Math.sqrt(sx);
+    f.el.style.transform = `translate(${(l + r) / 2}px,${(t + b) / 2}px) scale(${fx},${fy}) rotate(${f.r}deg) translate(${-hs}px,${-hs}px)`;
+  };
   const makeField = () => {
     field.forEach(f => f.el.remove());
     field.length = 0;
@@ -166,7 +174,7 @@ html,body,#hi{cursor:var(--dot)!important}
     const spots = [];
     for (let tries = 0; tries < 2000 && spots.length < target; tries++) {
       const s = smin + rnd() * (smax - smin);
-      const hx = s * 0.3 + rnd() * (vw - s * 0.6), hy = s * 0.3 + rnd() * (vh - s * 0.6);
+      const hx = s * 0.5 + rnd() * (vw - s), hy = s * 0.5 + rnd() * (vh - s);
       // flowers may come close to the main one, just not onto it or onto the text
       if (Math.hypot(hx - ccx, (hy - ccy) * 1.05) < pw * 0.44 + s * 0.32) continue;
       if (hx > tb.x - tpad - s * 0.35 && hx < tb.x + w + tpad + s * 0.35 && hy > tb.y - tpad - s * 0.35 && hy < tb.y + h + tpad + s * 0.35) continue;
@@ -197,8 +205,21 @@ html,body,#hi{cursor:var(--dot)!important}
       f.vx *= 0.82; f.vy *= 0.82;
       const sp = Math.hypot(f.vx, f.vy);
       if (sp > 6) { f.vx *= 6 / sp; f.vy *= 6 / sp; }
-      f.x = Math.min(Math.max(f.x + f.vx, 0), innerWidth);
-      f.y = Math.min(Math.max(f.y + f.vy, 0), innerHeight);
+      f.x += f.vx; f.y += f.vy;
+      // soft edges: it presses in, squeezes, and springs back out
+      const hs = f.s / 2, lim = f.s * 0.5;
+      if (f.x < hs) f.vx += (hs - f.x) * 0.02;
+      const FW = innerWidth;
+      if (f.x > FW - hs) f.vx -= (f.x - (FW - hs)) * 0.02;
+      if (f.y < hs) f.vy += (hs - f.y) * 0.02;
+      if (f.y > H - hs) f.vy -= (f.y - (H - hs)) * 0.02;
+      f.x = Math.min(Math.max(f.x, hs - lim), FW - hs + lim);
+      f.y = Math.min(Math.max(f.y, hs - lim), H - hs + lim);
+      // pinned against an edge with the pointer close: slide along it
+      if (d < R) {
+        if (f.x < hs - lim * 0.3 || f.x > FW - hs + lim * 0.3) f.vy += (f.y >= my ? 1 : -1) * 1.2;
+        if (f.y < hs - lim * 0.3 || f.y > H - hs + lim * 0.3) f.vx += (f.x >= mx ? 1 : -1) * 1.2;
+      }
       drawFl(f);
     }
   };
@@ -310,7 +331,7 @@ html,body,#hi{cursor:var(--dot)!important}
       const s = Math.hypot(pvx, pvy);
       if (s > 6) { pvx *= 6 / s; pvy *= 6 / s; }
       px += pvx; py += pvy;
-      const mX = W - pw, mY = H - ph, lx = pw * 0.5, ly = ph * 0.5;
+      const mX = innerWidth - pw, mY = H - ph, lx = pw * 0.5, ly = ph * 0.5;
       if (px < 0) pvx += -px * 0.02;
       if (px > mX) pvx -= (px - mX) * 0.02;
       if (py < 0) pvy += -py * 0.02;
@@ -380,7 +401,7 @@ html,body,#hi{cursor:var(--dot)!important}
     measure();
     x = Math.min(Math.max(0, x), Math.max(0, W - w));
     y = Math.min(Math.max(0, y), Math.max(0, H - h));
-    px = Math.min(Math.max(0, px), Math.max(0, W - pw));
+    px = Math.min(Math.max(0, px), Math.max(0, innerWidth - pw));
     py = Math.min(Math.max(0, py), Math.max(0, H - ph));
     if (reduce) { place(); ({ x: px, y: py } = pHome()); placePhoto(); }
     clearTimeout(makeField.t);
