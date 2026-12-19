@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>jasminelkordy</title>
-<meta name="claude:search" content="jasminelkordy: the front page of a personal portfolio website for a strategic designer. A pale blue 'hi there, i’m jasmin' sits on a plain deep plum background and runs away from the cursor whenever you try to click it, and turns into a heart when squeezed hard against a side. A line drawing of a white jasmine flower sits below the text, surrounded by a field of smaller jasmine flowers, and they all escape the cursor. A red three-line menu button opens a side panel with about and contact. Abstract, playful, minimal landing page with an interactive escaping text.">
+<meta name="claude:search" content="jasminelkordy: the front page of a personal portfolio website for a strategic designer. A pale blue 'hi there, i’m jasmin' sits on a plain deep plum background and runs away from the cursor whenever you try to click it, and turns into a heart when squeezed hard against a side. A field of white jasmine flowers, drawn in line, fills the page around the text, and every flower escapes the cursor. A red three-line menu button opens a side panel with about and contact. Abstract, playful, minimal landing page with an interactive escaping text.">
 <meta name="theme-color" content="#210F1C" id="tc">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,7 +23,7 @@ body{margin:0;background:transparent;overflow:hidden;font-family:Lekton,"Courier
 /* custom cursors: a red dot on plum, a plum dot on the red panel; rings over things to click */
 :root{--dot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23841E1E'/%3E%3C/svg%3E") 8 8,auto;--ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='10' fill='none' stroke='%23B00000' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23B00000'/%3E%3C/svg%3E") 14 14,pointer;--dot2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23210F1C'/%3E%3C/svg%3E") 8 8,auto;--ring2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='10' fill='none' stroke='%23210F1C' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23210F1C'/%3E%3C/svg%3E") 14 14,pointer;--dia:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 2L16 9L9 16L2 9Z' fill='%23B00000'/%3E%3C/svg%3E") 9 9,pointer;--dia2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 2L16 9L9 16L2 9Z' fill='%23210F1C'/%3E%3C/svg%3E") 9 9,pointer}
 html,body,#hi{cursor:var(--dot)!important}
-#menu{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23A9C8E0'/%3E%3C/svg%3E") 8 8,pointer!important}
+#menu{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23F7F3E8'/%3E%3C/svg%3E") 8 8,pointer!important}
 #menu[aria-expanded=true],#nav,#nav *{cursor:var(--dot2)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -39,7 +39,6 @@ html,body,#hi{cursor:var(--dot)!important}
 .fl{position:fixed;left:0;top:0;height:auto;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform;opacity:0;transition:opacity 1.2s}
 .fl.on{opacity:1}
 </style>
-<img id="photo" src="flower.png?v=3" width="708" height="719" alt="image of a flower" draggable="false">
 <h1 id="hi" aria-label="hi there, i’m jasmin">hi there, i’m jasmin</h1>
 
 <style>
@@ -96,8 +95,6 @@ html,body,#hi{cursor:var(--dot)!important}
 <script>
 {
   const el = document.getElementById('hi');
-  const photo = document.getElementById('photo');
-  let px, py, pvx = 0, pvy = 0, pw, ph;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let W, H, w, h, targetW, open = false;
@@ -126,29 +123,16 @@ html,body,#hi{cursor:var(--dot)!important}
     H = innerHeight;
     w = el.offsetWidth; h = el.offsetHeight;
     if (!heart) { fullW = w; fullH = h; }
-    pw = photo.offsetWidth; ph = photo.offsetHeight;
   };
 
-  // the photo rests a little below the middle; the text rests just above it
-  // the flowers use the full screen width: the menu opens over them, it doesn't push them
-  const pHome = () => ({ x: (innerWidth - pw) / 2, y: H / 2 - ph * 0.35 });
-  // the text sits centred on the flower's top petal, overlapping its tip
+  // the text rests just above the big middle flower, centred on its top petal, so it stays easy to read
   const home = () => {
-    const p = pHome();
-    return { x: p.x + pw * 0.549 - w / 2, y: Math.max(12, p.y + ph * 0.17 - h) };
+    const big = Math.min(H * 0.31, innerWidth * 0.46, 300);
+    return { x: innerWidth / 2 + big * 0.05 - w / 2, y: Math.max(12, H / 2 - big / 2 + big * 0.06 - h) };
   };
 
-  // draw the photo; where it overlaps an edge it is squeezed against it, like the text
-  const placePhoto = () => {
-    const l = Math.max(0, px), r = Math.min(innerWidth, px + pw);
-    const t = Math.max(0, py), b = Math.min(H, py + ph);
-    const sx = Math.max(0.05, (r - l) / pw), sy = Math.max(0.05, (b - t) / ph);
-    const fx = sx / Math.sqrt(sy), fy = sy / Math.sqrt(sx);
-    photo.style.transform = `translate(${(l + r) / 2}px,${(t + b) / 2}px) scale(${fx},${fy}) translate(${-pw / 2}px,${-ph / 2}px)`;
-  };
-
-  // a field of smaller jasmine flowers around the main one, each shy of the pointer too
-  const field = [];
+  // a field of jasmine flowers across the page, each shy of the pointer
+  const field = [], el0 = el;
   // a new arrangement on every page load (kept the same while the page stays open)
   const fieldSeed = 1 + Math.floor(Math.random() * 2147483645);
   // draw a small flower; where it overlaps an edge it is squeezed against it, like the big one
@@ -165,28 +149,32 @@ html,body,#hi{cursor:var(--dot)!important}
     field.length = 0;
     const vw = innerWidth, vh = innerHeight, phone = vw < 600;
     // scattered freely (no grid): random spots that keep a little room between flowers
-    const target = Math.round(vw * vh / (phone ? 30000 : 52000));
+    const target = 1 + Math.round(vw * vh / (phone ? 30000 : 52000));
     const smin = phone ? 34 : 44, smax = phone ? 78 : 112;
-    const c = pHome(), ccx = c.x + pw / 2, ccy = c.y + ph / 2;
-    const tb = home(), tpad = 10;
+    const tb = home(), tpad = 14;
     let seed = fieldSeed;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const spots = [];
+    // one bigger flower always rests in the middle; it behaves like all the others
+    const big = Math.min(vh * 0.31, vw * 0.46, 300);
+    const spots = [{ s: big, hx: vw / 2, hy: vh / 2, big: true }];
+    // the menu icon's corner stays clear
+    const mzx = vw - 42, mzy = 42;
     for (let tries = 0; tries < 2000 && spots.length < target; tries++) {
       const s = smin + rnd() * (smax - smin);
       const hx = s * 0.5 + rnd() * (vw - s), hy = s * 0.5 + rnd() * (vh - s);
-      // flowers may come close to the main one, just not onto it or onto the text
-      if (Math.hypot(hx - ccx, (hy - ccy) * 1.05) < pw * 0.44 + s * 0.32) continue;
+      // keep the text itself clear
       if (hx > tb.x - tpad - s * 0.35 && hx < tb.x + w + tpad + s * 0.35 && hy > tb.y - tpad - s * 0.35 && hy < tb.y + h + tpad + s * 0.35) continue;
-      if (spots.some(q => Math.hypot(q.hx - hx, q.hy - hy) < (q.s + s) * 0.62)) continue;
+      if (Math.hypot(hx - mzx, hy - mzy) < 70 + s * 0.5) continue;
+      if (spots.some(q => Math.hypot(q.hx - hx, q.hy - hy) < (q.big ? q.s * 0.44 + s * 0.32 : (q.s + s) * 0.62))) continue;
       spots.push({ s, hx, hy });
     }
-    for (const { s, hx, hy } of spots) {
-      const r = rnd() * 360;
+    for (const { s, hx, hy, big: isBig } of spots) {
+      // the big middle flower stands the right way up; the small ones turn every which way
+      const r = isBig ? (rnd(), 0) : rnd() * 360;
       const el = document.createElement('img');
       el.src = 'flower.png?v=3'; el.alt = ''; el.className = 'fl'; el.draggable = false;
       el.style.width = s + 'px';
-      document.body.insertBefore(el, photo);
+      document.body.insertBefore(el, el0);
       // each flower sways gently on its own rhythm when left alone
       const f = { el, s, hx, hy, x: hx, y: hy, vx: 0, vy: 0, r, ph: rnd() * 6.283, sp: 0.35 + rnd() * 0.45, am: 3 + rnd() * 5 };
       field.push(f);
@@ -200,7 +188,12 @@ html,body,#hi{cursor:var(--dot)!important}
       f.rr = f.r + Math.sin(t * f.sp + f.ph) * f.am;
       // a slow breathing bob toward and away from its resting spot
       const bob = Math.sin(t * f.sp * 0.7 + f.ph * 1.3) * f.s * 0.03;
-      const d = Math.hypot(f.x - mx, f.y - my), R = 90 + f.s * 0.6;
+      const d = Math.hypot(f.x - mx, f.y - my), R = 90 + Math.min(f.s, 130) * 0.6;
+      // never settle over the menu icon: a gentle push out of its corner
+      {
+        const zx = innerWidth - 42, zy = 42, zd = Math.hypot(f.x - zx, f.y - zy), zr = 70 + f.s * 0.5;
+        if (zd < zr) { const k = (1 - zd / zr) * 0.8 / (zd || 1); f.vx += (f.x - zx) * k; f.vy += (f.y - zy) * k; }
+      }
       if (d < R) {
         const k = (1 - d / R) ** 2 * 1.6 / (d || 1);
         f.vx += (f.x - mx) * k; f.vy += (f.y - my) * k;
@@ -319,36 +312,6 @@ html,body,#hi{cursor:var(--dot)!important}
 
     place();
 
-    // the photo escapes the pointer too, with the same soft edges
-    {
-      const pdx = Math.max(px - mx, 0, mx - (px + pw));
-      const pdy = Math.max(py - my, 0, my - (py + ph));
-      const pg = Math.hypot(pdx, pdy), pr = 120;
-      if (pg < pr) {
-        const ax = px + pw / 2 - mx, ay = py + ph / 2 - my, l = Math.hypot(ax, ay) || 1;
-        const f = (1 - pg / pr) ** 2 * 1.8;
-        pvx += (ax / l) * f; pvy += (ay / l) * f;
-      } else {
-        const p = pHome();
-        pvx += (p.x - px) * 0.0025; pvy += (p.y - py) * 0.0025;
-      }
-      pvx *= 0.8; pvy *= 0.8;
-      const s = Math.hypot(pvx, pvy);
-      if (s > 6) { pvx *= 6 / s; pvy *= 6 / s; }
-      px += pvx; py += pvy;
-      const mX = innerWidth - pw, mY = H - ph, lx = pw * 0.5, ly = ph * 0.5;
-      if (px < 0) pvx += -px * 0.02;
-      if (px > mX) pvx -= (px - mX) * 0.02;
-      if (py < 0) pvy += -py * 0.02;
-      if (py > mY) pvy -= (py - mY) * 0.02;
-      px = Math.min(Math.max(px, -lx), mX + lx);
-      py = Math.min(Math.max(py, -ly), mY + ly);
-      // pinned against an edge: slide along it, away from the pointer
-      if (pg < pr && (px < -lx * 0.3 || px > mX + lx * 0.3)) pvy += (py + ph / 2 >= my ? 1 : -1) * 1.2;
-      if (pg < pr && (py < -ly * 0.3 || py > mY + ly * 0.3)) pvx += (px + pw / 2 >= mx ? 1 : -1) * 1.2;
-      placePhoto();
-    }
-
     stepField();
     requestAnimationFrame(tick);
   };
@@ -373,12 +336,10 @@ html,body,#hi{cursor:var(--dot)!important}
   addEventListener('pointerdown', e => {
     pointer(e);
     if (mx === -9999 || e.target.closest('#menu')) return;
-    // a press on the photo shoves it away; on touch screens a tap anywhere nudges it
-    {
-      const pnear = mx > px - 30 && mx < px + pw + 30 && my > py - 30 && my < py + ph + 30;
-      const ax = px + pw / 2 - mx, ay = py + ph / 2 - my, l = Math.hypot(ax, ay) || 1;
-      const f = pnear ? 5 : (e.pointerType !== 'mouse' ? 3.5 * Math.max(0.35, 1 - l / (Math.hypot(W, H) * 0.7)) : 0);
-      pvx += (ax / l) * f; pvy += (ay / l) * f;
+    // a press right on a flower shoves it away
+    for (const f of field) {
+      const ax = f.x - mx, ay = f.y - my, l = Math.hypot(ax, ay) || 1;
+      if (l < f.s * 0.6) { f.vx += (ax / l) * 5; f.vy += (ay / l) * 5; }
     }
     // on touch screens a tap scatters the small flowers around it too
     if (e.pointerType !== 'mouse') for (const f of field) {
@@ -406,9 +367,7 @@ html,body,#hi{cursor:var(--dot)!important}
     measure();
     x = Math.min(Math.max(0, x), Math.max(0, W - w));
     y = Math.min(Math.max(0, y), Math.max(0, H - h));
-    px = Math.min(Math.max(0, px), Math.max(0, innerWidth - pw));
-    py = Math.min(Math.max(0, py), Math.max(0, H - ph));
-    if (reduce) { place(); ({ x: px, y: py } = pHome()); placePhoto(); }
+    if (reduce) place();
     clearTimeout(makeField.t);
     makeField.t = setTimeout(makeField, 200);
   });
@@ -447,11 +406,8 @@ html,body,#hi{cursor:var(--dot)!important}
     measure();
     ({ x, y } = home());
     place();
-    ({ x: px, y: py } = pHome());
-    placePhoto();
     makeField();
     el.classList.add('on');
-    photo.classList.add('on');
     if (!reduce) requestAnimationFrame(tick);
   };
 
