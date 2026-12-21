@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>jasminelkordy</title>
-<meta name="claude:search" content="jasminelkordy: the front page of a personal portfolio website for a strategic designer. A pale blue 'hi there, i’m jasmin' sits on a plain deep plum background and runs away from the cursor whenever you try to click it, and turns into a heart when squeezed hard against a side. A field of white jasmine flowers, drawn in line, fills the page around the text, and every flower escapes the cursor. A red three-line menu button opens a side panel with about and contact. Abstract, playful, minimal landing page with an interactive escaping text.">
+<meta name="claude:search" content="jasminelkordy: the front page of a personal portfolio website for a strategic designer. A pale blue 'hi there' sits on a plain deep plum background and runs away from the cursor whenever you try to click it, and turns into a heart when squeezed hard against a side. A field of white jasmine flowers, drawn in line, fills the page around the text, and every flower escapes the cursor. A red three-line menu button opens a side panel with about and contact. Abstract, playful, minimal landing page with an interactive escaping text.">
 <meta name="theme-color" content="#210F1C" id="tc">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -39,7 +39,7 @@ html,body,#hi{cursor:var(--dot)!important}
 .fl{position:fixed;left:0;top:0;height:auto;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform;opacity:0;transition:opacity 1.2s}
 .fl.on{opacity:1}
 </style>
-<h1 id="hi" aria-label="hi there, i’m jasmin">hi there, i’m jasmin</h1>
+<h1 id="hi" aria-label="hi there">hi there</h1>
 
 <style>
 #menu{position:fixed;top:calc(18px + env(safe-area-inset-top));right:calc(18px + env(safe-area-inset-right));z-index:20;width:48px;height:48px;border:0;border-radius:0;background:transparent;outline:none;-webkit-tap-highlight-color:transparent;cursor:pointer;display:grid;place-content:center;gap:6px;padding:0;transition:transform .5s cubic-bezier(.7,0,.2,1)}
@@ -68,7 +68,7 @@ html,body,#hi{cursor:var(--dot)!important}
 #nav p{margin:0;font-size:16px;line-height:1.6;color:#F7F3E8;text-wrap:pretty;hyphens:none}
 #nav .ph{opacity:.7}
 #nav p+p{margin-top:1em}
-#nav a{color:inherit;text-decoration:none;font-style:italic;white-space:nowrap;transition:color .2s}
+#nav a{color:inherit;text-decoration:underline;text-decoration-thickness:.5px;text-decoration-color:color-mix(in srgb,currentColor 60%,transparent);text-underline-offset:3px;white-space:nowrap;transition:color .2s}
 #nav a.dot::after{content:none}
 #nav a::after,#nav a .ar::after{content:'\2197';display:inline-block;margin-left:.15em;font-size:.7em;line-height:0;font-style:normal;vertical-align:baseline;position:relative;top:-.3em;transition:transform .25s}
 #nav a:focus-visible{color:#210F1C}
@@ -80,14 +80,14 @@ html,body,#hi{cursor:var(--dot)!important}
   <section id="about">
     <h2><button aria-expanded="false" aria-controls="p-about">about</button></h2>
     <div class="panel" id="p-about"><div>
-      <p>Hi there, <a href="https://www.linkedin.com/in/jasminelkordy/" target="_blank" rel="noopener">I’m a strategic designer</a> based in Helsinki.</p>
-      <p>My interests lie in human-centric design, creative collaboration with AI, and <a href="https://dl.acm.org/doi/10.1145/3706599.3719277" target="_blank" rel="noopener" class="dot">research<span class="ar"></span>.</a> Currently I work at the design and technology agency <a href="https://www.linkedin.com/company/adventureclub/posts/" target="_blank" rel="noopener" class="dot">Adventure Club<span class="ar"></span>.</a></p>
+      <p><a href="https://www.linkedin.com/in/jasminelkordy/" target="_blank" rel="noopener">I’m a strategic designer</a> based in Helsinki.</p>
+      <p>My interests lie in human-centric design, creative collaboration with AI, and <a href="https://dl.acm.org/doi/10.1145/3706599.3719277" target="_blank" rel="noopener">research</a>. Currently I work at the design and technology agency <a href="https://www.linkedin.com/company/adventureclub/posts/" target="_blank" rel="noopener">Adventure Club</a>.</p>
     </div></div>
   </section>
   <section id="contact">
     <h2><button aria-expanded="false" aria-controls="p-contact">contact</button></h2>
     <div class="panel" id="p-contact"><div>
-      <p><a href="mailto:jasmin.elkordy@gmail.com">jasmin.elkordy@gmail.com</a></p>
+      <p>Say hi at <a href="mailto:jasmin.elkordy@gmail.com">jasmin.elkordy@gmail.com</a></p>
     </div></div>
   </section>
 </nav>
@@ -102,7 +102,7 @@ html,body,#hi{cursor:var(--dot)!important}
   const menu = document.getElementById('menu');
   let x, y, vx = 0, vy = 0, rot = 0;
   let mx = -9999, my = -9999;
-  const WORDS = 'hi there, i’m jasmin', HEART = '<3';
+  const WORDS = 'hi there', HEART = '<3';
   let heart = false, swapped = 0, fullW = 0, fullH = 0, squeezeFor = 0, last = 0;
 
   // change the text in place, keeping its centre where it is
